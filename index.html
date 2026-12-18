@@ -4,26 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAF Digital English League</title>
+<meta name="description" content="Digital English League by MAF: Learn. Compete. Achieve.">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(160deg,#0A1B45,#13306E);color:#E8ECF4;
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
-  .card{max-width:420px;width:100%;border:1px solid #C9CED8;border-top:4px solid #D4A92F;
-    border-radius:20px;padding:32px 24px;background:rgba(255,255,255,.06)}
-  .badge{font-size:44px}
-  h1{margin:12px 0 4px;font-size:26px;color:#F0CB62}
-  .tag{color:#C9CED8;font-style:italic;margin:0 0 22px}
-  .ok{display:inline-block;padding:8px 16px;border-radius:99px;background:#D4A92F;color:#2A1E00;font-weight:700}
-  p.note{color:#C9CED8;font-size:14px;margin-top:22px}
+:root{--navy:#0A1B45;--navy2:#13306E;--gold:#D4A92F;--gold2:#F0CB62;--silver:#C9CED8;--cyan:#4FC3DC;--bg:#F4F6FB;--text:#0A1B45;--muted:#55627F;--line:#DDE3F0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.15;font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid rgba(240,203,98,.3)}
+.bar{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo svg{width:34px;height:38px}
+.logo b{display:block;font:700 16px/1.1 Georgia,serif}
+.logo small{display:block;font-size:11px;color:var(--gold2)}
+nav.d{display:none;gap:20px;font-size:15px}
+nav.d a{color:var(--silver)}nav.d a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;font-size:15px;border:1.5px solid transparent;cursor:pointer}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2A1E00}
+.ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.line{border-color:var(--line);color:var(--text)}
+.sm{min-height:38px;padding:0 14px;font-size:14px}
+.menu{background:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;width:44px;height:44px;border-radius:10px;font-size:20px}
+.drawer{display:none;background:var(--navy2)}
+.drawer.open{display:block}
+.drawer a{display:block;padding:15px 20px;border-top:1px solid rgba(255,255,255,.1);color:#fff}
+.hero{background:radial-gradient(800px 380px at 85% -10%,rgba(79,195,220,.22),transparent 60%),linear-gradient(165deg,var(--navy) 30%,var(--navy2));color:#fff;padding:44px 0 80px}
+.hero h1{font-size:clamp(32px,8vw,52px);max-width:14ch}
+.hero p{color:#C9D3EE;font-size:17px;max-width:46ch;margin:16px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}.cta .btn{flex:1 1 150px}
+.tag{display:inline-block;margin-top:22px;color:var(--gold2);font:italic 500 17px Georgia,serif}
+.stats{margin-top:-40px;position:relative}
+.sg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px -18px rgba(10,27,69,.45);overflow:hidden}
+.st{padding:18px 16px;border-bottom:1px solid var(--line)}.st:nth-child(odd){border-right:1px solid var(--line)}.st:nth-child(n+3){border-bottom:0}
+.st b{display:block;font:700 30px Georgia,serif}.st span{font-size:14px;color:var(--muted)}
+section{padding:46px 0 0}
+.head{margin-bottom:18px}.head h2{font-size:clamp(24px,5vw,32px)}.head p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.date{display:inline-block;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);border-radius:10px;padding:6px 14px;font-weight:700;margin-bottom:10px}
+.card h3{font-size:19px;margin-bottom:6px}.meta{color:var(--muted);font-size:14px;margin:0 0 12px}
+.chip{display:inline-block;background:#E9EEF9;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;margin:0 6px 12px 0}
+.chip.g{background:rgba(212,169,47,.18);color:#7A5B00}
+.lg{border-left:5px solid var(--gold)}
+.bar2{height:8px;border-radius:9px;background:#E9EEF9;overflow:hidden;margin:10px 0 6px}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.board{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bh{background:var(--navy);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;font-family:Georgia,serif;font-weight:700}
+.bh span{color:var(--gold2);font:13px system-ui}
+.r{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.rk{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#E9EEF9}
+.r1{background:linear-gradient(90deg,rgba(212,169,47,.14),transparent)}.r1 .rk{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.r2 .rk{background:var(--silver)}
+.r small{display:block;color:var(--muted)}.pt{font:700 20px Georgia,serif}
+.join{display:grid;gap:14px}
+.jc{border-radius:18px;padding:26px 22px}.jc h3{font-size:24px;margin-bottom:8px}.jc p{margin:0 0 18px}
+.a{background:var(--navy);color:#fff}.a p{color:#C9D3EE}
+.b{background:#fff;border:1px solid var(--line)}.b p{color:var(--muted)}
+.jc .btn{width:100%}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+footer{margin-top:56px;background:var(--navy);color:var(--silver);padding:30px 0;font-size:14px}
+footer b{font-family:Georgia,serif;color:#fff;font-size:17px}
+@media(min-width:720px){.menu{display:none}nav.d{display:flex}.drawer{display:none!important}.sg{grid-template-columns:repeat(4,1fr)}.st{border-bottom:0!important;border-right:1px solid var(--line)!important}.st:last-child{border-right:0!important}.cards.three{grid-template-columns:repeat(3,1fr)}.join{grid-template-columns:1fr 1fr}.jc .btn{width:auto}.hero{padding:76px 0 100px}}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">🏆</div>
-    <h1>MAF Digital English League</h1>
-    <p class="tag">Learn. Compete. Achieve.</p>
-    <span class="ok">Foundation test: live</span>
-    <p class="note">Updated from my Android phone. It works!</p>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="MAF Digital English League home">
+      <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 17.5-17 20C10.5 39.5 3 33 3 22V8z" fill="#13306E" stroke="#D4A92F" stroke-width="2"/><path d="M20 12v18M20 14c-3-2.5-7-3-10-2v15c3-1 7-.5 10 2 3-2.5 7-3 10-2V12c-3-1-7-.5-10 2z" fill="none" stroke="#C9CED8" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span><b>MAF Digital English League</b><small>Learn. Compete. Achieve.</small></span>
+    </a>
+    <nav class="d" aria-label="Main"><a href="#competitions">Competitions</a><a href="#leagues">Leagues</a><a href="#leaderboard">Leaderboard</a></nav>
+    <a class="btn ghost sm" href="#join" style="display:none" id="lg">Log in</a>
+    <button class="menu" id="mb" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
+  <div class="drawer" id="dr">
+    <a href="#competitions">Competitions</a><a href="#leagues">Leagues</a><a href="#leaderboard">Leaderboard</a><a href="#join">Log in or register</a>
+  </div>
+</header>
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <h1>Where every class competes to master English.</h1>
+    <p>Welcome to the school’s home for English language competitions. Join your team, take on other classes and climb the league table all season.</p>
+    <div class="cta"><a class="btn gold" href="#join">Join your team</a><a class="btn ghost" href="#competitions">See competitions</a></div>
+    <span class="tag">Learn. Compete. Achieve.</span>
+  </div></div>
+
+  <div class="wrap stats"><div class="sg">
+    <div class="st"><b>24</b><span>Teams competing</span></div>
+    <div class="st"><b>38</b><span>Competitions held</span></div>
+    <div class="st"><b>612</b><span>Active students</span></div>
+    <div class="st"><b>86%</b><span>Average participation</span></div>
+  </div></div>
+
+  <section id="competitions"><div class="wrap">
+    <div class="head"><h2>Upcoming competitions</h2><p>Register your team before spots fill up.</p></div>
+    <div class="cards three">
+      <div class="card"><span class="date">14 Jan</span><h3>Winter Spelling Showdown</h3><p class="meta">Thursday, 10:00 · School hall</p><span class="chip">Spelling</span><span class="chip">Grades 4–6</span><span class="chip g">Open</span><br><a class="btn line sm" href="#join">Register team</a></div>
+      <div class="card"><span class="date">21 Jan</span><h3>Grammar Grand Prix</h3><p class="meta">Thursday, 11:30 · Online</p><span class="chip">Grammar</span><span class="chip">Grades 5–6</span><span class="chip g">Open</span><br><a class="btn line sm" href="#join">Register team</a></div>
+      <div class="card"><span class="date">04 Feb</span><h3>Inter-Class Reading Cup</h3><p class="meta">Thursday, 13:00 · Main hall</p><span class="chip">Reading</span><span class="chip">All grades</span><span class="chip g">Final round</span><br><a class="btn line sm" href="#join">Register team</a></div>
+    </div>
+  </div></section>
+
+  <section id="leagues"><div class="wrap">
+    <div class="head"><h2>Active leagues</h2><p>Seasons in progress right now.</p></div>
+    <div class="cards three">
+      <div class="card lg"><h3>Grade 4 League</h3><p class="meta">8 teams · Round 5 of 8</p><div class="bar2"><i style="width:62%"></i></div><small>Season progress 62%</small></div>
+      <div class="card lg"><h3>Grade 5 League</h3><p class="meta">10 teams · Round 6 of 8</p><div class="bar2"><i style="width:75%"></i></div><small>Season progress 75%</small></div>
+      <div class="card lg"><h3>Grade 6 League</h3><p class="meta">6 teams · Round 2 of 6</p><div class="bar2"><i style="width:33%"></i></div><small>Season progress 33%</small></div>
+    </div>
+  </div></section>
+
+  <section id="leaderboard"><div class="wrap">
+    <div class="head"><h2>Team leaderboard</h2><p>Overall standings preview.</p></div>
+    <div class="board">
+      <div class="bh">Season 2026–27<span>Sample data</span></div>
+      <div class="r r1"><span class="rk">1</span><div><b>Scholars</b><small>Class 6A</small></div><span class="pt">1,840</span></div>
+      <div class="r r2"><span class="rk">2</span><div><b>Comets</b><small>Class 5A</small></div><span class="pt">1,655</span></div>
+      <div class="r"><span class="rk">3</span><div><b>Falcons</b><small>Class 4A</small></div><span class="pt">1,420</span></div>
+    </div>
+  </div></section>
+
+  <section id="join"><div class="wrap">
+    <div class="join">
+      <div class="jc a"><h3>Already on a team?</h3><p>Log in to see your challenges, scores and progress.</p><span class="btn gold">Log in (coming soon)</span></div>
+      <div class="jc b"><h3>New to the league?</h3><p>Create your account to join a team, or register as a teacher.</p><span class="btn line">Register (coming soon)</span></div>
+    </div>
+    <p class="note">Sample content shown. Login and registration will be added in a later phase.</p>
+  </div></section>
+</main>
+<footer><div class="wrap"><b>MAF Digital English League</b><br>Learn. Compete. Achieve.<br><small>Prototype site. Content on this page is sample data.</small></div></footer>
+<script>
+var mb=document.getElementById('mb'),dr=document.getElementById('dr');
+mb.addEventListener('click',function(){var o=dr.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';});
+dr.addEventListener('click',function(e){if(e.target.tagName==='A'){dr.classList.remove('open');mb.textContent='☰';}});
+</script>
 </body>
 </html>
